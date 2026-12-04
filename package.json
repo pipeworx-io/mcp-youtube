@@ -1,7 +1,7 @@
 {
   "name": "@pipeworx/mcp-youtube",
-  "version": "0.2.2",
-  "description": "Unofficial YouTube MCP — wraps the YouTube Data API v3 (BYO API key)",
+  "version": "0.2.3",
+  "description": "Unofficial YouTube MCP — wraps the YouTube Data API v3 (platform key, or BYO API key as _apiKey)",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -27,7 +27,7 @@
     "mode": "gateway",
     "slug": "youtube",
     "gatewaySlug": "youtube",
-    "sourceHash": "v1-7e0b7750d9eb2ac6ffd8cbdf24ff9aea06d68dde5c0cb98708f9c90f0a7d057a",
-    "sourceCommit": "6e7ae693219a515a7ee6dd88d02390ab290fbad3"
+    "sourceHash": "v1-16792dfbf11e9548c97d63a7c3a3f5951b697c97be36ef00924f46b453c75127",
+    "sourceCommit": "ab90fa91ce394c0291b543b62126c10d808ab7bb"
   }
 }

@@ -3,7 +3,7 @@
 YouTube videos, channels, comments and transcripts: search, video and channel
 metadata with view/like counts, comment threads, and the caption text of a video.
 
-Part of [Pipeworx](https://pipeworx.io) — an MCP gateway connecting AI agents to 2007+ live data sources. This is an independent, unofficial integration — not affiliated with, endorsed by, or published by the upstream provider.
+Part of [Pipeworx](https://pipeworx.io) — an MCP gateway connecting AI agents to 2100+ live data sources. This is an independent, unofficial integration — not affiliated with, endorsed by, or published by the upstream provider.
 
 ## Tools
 
@@ -21,8 +21,9 @@ Part of [Pipeworx](https://pipeworx.io) — an MCP gateway connecting AI agents 
 ## Auth
 
 - `yt_video_transcript` — **keyless.**
-- Everything else — **BYO only**: a YouTube Data API v3 key from Google Cloud
-  Console, passed as `_apiKey`. Pipeworx does not front a shared key.
+- Everything else — **platform key, or bring your own**: Pipeworx supplies a
+  YouTube Data API v3 key, or pass your own from Google Cloud Console as
+  `_apiKey` (used first).
 
 ## Data sources
 
@@ -108,19 +109,16 @@ Add to your MCP client (Claude Desktop, Cursor, Windsurf, etc.):
 ### What this endpoint actually serves
 
 `tools/list` at `https://gateway.pipeworx.io/youtube/mcp` returns the tools in the table
-above **plus the shared Pipeworx meta-tools** — `ask_pipeworx`,
-`discover_tools`, `search_within`, `remember`/`recall` and the rest of the
-gateway-wide set. So the tool count you see is larger than this table: a
-single-pack endpoint currently lists roughly 30 shared tools alongside the
-pack's own. The connection's `initialize` response states its exact scope, and
-is the authoritative answer for a given day.
+above **plus five Pipeworx tools**: `ask_pipeworx`, `discover_tools`, `ask_pipeworx_grounded`, `company_register_search` and `company_facts`.
+`ask_pipeworx` answers a question this pack does not cover by routing across the
+whole catalog, without adding a second MCP server.
 
-This is deliberate, not multiplexing by accident. The meta-tools are what let a
-scoped connection answer a question this pack does not cover — via
-`ask_pipeworx`, which routes across the whole catalog — without you adding a
-second MCP server. There is currently no way to mount a pack endpoint without
-them; if the extra schemas cost you more context than the routing is worth,
-connect to the full gateway once rather than to several pack endpoints.
+Add an option to the same URL:
+
+- `https://gateway.pipeworx.io/youtube/mcp?meta=1` lists this pack's tools plus **up to 48 shared Pipeworx tools** (48 when this README was
+generated; a connection without an account lists fewer, and its own `tools/list` is the
+exact answer on any given day).
+- `https://gateway.pipeworx.io/youtube/mcp?meta=0` lists this pack's tools alone.
 
 Or connect to the full Pipeworx gateway to get every pack's tools listed
 directly, instead of just this one's:
@@ -135,13 +133,19 @@ directly, instead of just this one's:
 }
 ```
 
-Both URLs reach the same gateway and the same 2007+ data sources. The
+Both URLs reach the same gateway and the same 2100+ data sources. The
 only difference is which pack's tools are listed **directly**; `ask_pipeworx`
-reaches all of them from either one.
+reaches all of them from either one (it is not listed on a `?meta=0` connection).
 
 ## No MCP client? Call it over HTTP
 
-This pack takes your own API key (`_apiKey`) — we don't front one for it, so there's no curl here that would run without it. Inspect any tool: `GET https://gateway.pipeworx.io/v1/tools/yt_search`. Find one: `POST https://gateway.pipeworx.io/v1/tools/search_packs` with `{"query":"..."}`.
+```bash
+curl -X POST https://gateway.pipeworx.io/v1/tools/yt_search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"machine learning tutorial"}'
+```
+
+No account needed for the first calls. Inspect any tool: `GET https://gateway.pipeworx.io/v1/tools/yt_search`. Find one: `POST https://gateway.pipeworx.io/v1/tools/search_packs` with `{"query":"..."}`.
 
 ## Run it from npm
 

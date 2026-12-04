@@ -7,7 +7,7 @@
       "properties": {
         "_apiKey": {
           "type": "string",
-          "description": "YouTube Data API v3 key from Google Cloud Console"
+          "description": "Optional YouTube Data API v3 key from Google Cloud Console; omit to use the Pipeworx platform key"
         },
         "query": {
           "type": "string",
@@ -35,20 +35,19 @@
         }
       },
       "required": [
-        "_apiKey",
         "query"
       ]
     }
   },
   {
     "name": "yt_video_details",
-    "description": "Get detailed information about one or more YouTube videos including title, description, channel, duration, view/like/comment counts, and tags.",
+    "description": "Get detailed information about one or more YouTube videos from the YouTube Data API v3 (videos.list): title, description, channel, published date, duration, view/like/comment counts, tags, category ID and thumbnails. Ids the API does not return are listed in not_found. Quota: 1 unit per call (up to 50 ids). Uses the Pipeworx platform key unless you pass your own YouTube Data API key as _apiKey.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "_apiKey": {
           "type": "string",
-          "description": "YouTube Data API v3 key from Google Cloud Console"
+          "description": "Optional YouTube Data API v3 key from Google Cloud Console; omit to use the Pipeworx platform key"
         },
         "video_id": {
           "type": "string",
@@ -56,20 +55,19 @@
         }
       },
       "required": [
-        "_apiKey",
         "video_id"
       ]
     }
   },
   {
     "name": "yt_channel_details",
-    "description": "Get YouTube channel information and statistics including subscriber count, video count, view count, description, and custom URL.",
+    "description": "Get YouTube channel information and statistics from the YouTube Data API v3 (channels.list): channel ID, title, bio, handle, joined date, picture, country, uploads playlist ID, view count, subscriber count and video count. Look a channel up by channel_id, for_handle (e.g. \"@GoogleDevelopers\") or legacy username. Quota: 1 unit per call. Uses the Pipeworx platform key unless you pass your own YouTube Data API key as _apiKey.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "_apiKey": {
           "type": "string",
-          "description": "YouTube Data API v3 key from Google Cloud Console"
+          "description": "Optional YouTube Data API v3 key from Google Cloud Console; omit to use the Pipeworx platform key"
         },
         "channel_id": {
           "type": "string",
@@ -77,23 +75,37 @@
         },
         "username": {
           "type": "string",
-          "description": "Channel username (alternative to channel_id)"
+          "description": "Legacy channel username (alternative to channel_id; most channels have none, use for_handle)"
+        },
+        "for_handle": {
+          "type": "string",
+          "description": "Channel handle, with or without the leading @ (e.g. \"@GoogleDevelopers\"). Alternative to channel_id."
+        },
+        "part": {
+          "type": "string",
+          "description": "Comma-separated channels.list parts to request. Allowed: snippet, statistics, contentDetails, brandingSettings, localizations, status, topicDetails. Default \"snippet,statistics,contentDetails\". Omitting a part leaves its fields null."
+        },
+        "hl": {
+          "type": "string",
+          "description": "Language code (e.g. \"fr\") for localized title and description, returned in the localized field."
+        },
+        "page_token": {
+          "type": "string",
+          "description": "pageToken passed to channels.list (only meaningful when a lookup returns several channels)."
         }
       },
-      "required": [
-        "_apiKey"
-      ]
+      "required": []
     }
   },
   {
     "name": "yt_channel_videos",
-    "description": "List recent videos from a YouTube channel, ordered by date. Returns video ID, title, description, and publish date.",
+    "description": "List videos from a YouTube channel, newest first, from the YouTube Data API v3. Each video carries ID, title, description, publish date, thumbnail, duration, view/like/comment counts, tags and category. Default route reads the channel uploads playlist (playlistItems.list) and enriches with videos.list: 2 quota units per page, with next_page_token to continue. Passing published_after or published_before switches to search.list, which costs 100 units plus 1 for enrichment per page. Uses the Pipeworx platform key unless you pass your own YouTube Data API key as _apiKey.",
     "inputSchema": {
       "type": "object",
       "properties": {
         "_apiKey": {
           "type": "string",
-          "description": "YouTube Data API v3 key from Google Cloud Console"
+          "description": "Optional YouTube Data API v3 key from Google Cloud Console; omit to use the Pipeworx platform key"
         },
         "channel_id": {
           "type": "string",
@@ -110,10 +122,13 @@
         "published_before": {
           "type": "string",
           "description": "Filter videos published before this ISO 8601 date"
+        },
+        "page_token": {
+          "type": "string",
+          "description": "next_page_token from a previous call, to fetch the next page."
         }
       },
       "required": [
-        "_apiKey",
         "channel_id"
       ]
     }
@@ -126,7 +141,7 @@
       "properties": {
         "_apiKey": {
           "type": "string",
-          "description": "YouTube Data API v3 key from Google Cloud Console"
+          "description": "Optional YouTube Data API v3 key from Google Cloud Console; omit to use the Pipeworx platform key"
         },
         "video_id": {
           "type": "string",
@@ -142,7 +157,6 @@
         }
       },
       "required": [
-        "_apiKey",
         "video_id"
       ]
     }
